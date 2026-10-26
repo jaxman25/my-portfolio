@@ -9,7 +9,6 @@
    - Mobile hamburger menu (Escape closes it)
    - Dark/light mode toggle (light default, localStorage persistence)
    - Navbar scrolled state + active-link highlighting
-   - Scroll reveal animations (IntersectionObserver)
    - Stats counters — values DERIVED from live page data (no hardcoded
      numbers: counts project cards, unique project tech tags, dev
      skill domains and design cards, so they update with the content)
@@ -33,6 +32,9 @@ document.addEventListener("DOMContentLoaded", () => {
   const themeIconDesktop = themeToggleDesktop ? themeToggleDesktop.querySelector("i") : null;
   const navbar = document.getElementById("navbar");
   const sections = document.querySelectorAll("section[id]");
+  // Sub-pages (projects.html, designs.html) carry their own key so the
+  // matching nav item stays highlighted instead of the scroll position.
+  const pageKey = document.body.dataset.page || "home";
   const typewriterEl = document.getElementById("typewriter");
   const modal = document.getElementById("case-study-modal");
   const modalCategory = document.getElementById("modal-category");
@@ -140,35 +142,43 @@ document.addEventListener("DOMContentLoaded", () => {
   /* ----------------------------------------------------------
      3. NAVBAR: SCROLLED STATE + ACTIVE LINK + SCROLL-TOP VISIBILITY
      ---------------------------------------------------------- */
+  // The nav links to the section anchors, e.g. "#about" on the home page
+  // and "index.html#about" on the sub-pages. Only the hash identifies the
+  // section, so compare hashes instead of whole hrefs.
+  function navHash(link) {
+    return (link.getAttribute("href") || "").split("#")[1] || "";
+  }
+
   function onScroll() {
     const scrollPos = window.scrollY;
 
     navbar.classList.toggle("scrolled", scrollPos > 40);
 
-    let currentId = "home";
-    sections.forEach((section) => {
-      if (scrollPos >= section.offsetTop - 120) currentId = section.id;
-    });
+    let currentId = pageKey;
 
-    // On tall viewports the final nav-linked section may never cross the
-    // offset threshold before the page ends — pin the highlight to it then.
-    if (scrollPos + window.innerHeight >= document.documentElement.scrollHeight - 8) {
-      const navIds = new Set(
-        Array.from(navLinks).map((l) => (l.getAttribute("href") || "").slice(1)),
-      );
-      for (let i = sections.length - 1; i >= 0; i -= 1) {
-        if (navIds.has(sections[i].id)) {
-          currentId = sections[i].id;
-          break;
+    if (pageKey === "home") {
+      currentId = "home";
+      sections.forEach((section) => {
+        if (scrollPos >= section.offsetTop - 120) currentId = section.id;
+      });
+
+      // On tall viewports the final nav-linked section may never cross the
+      // offset threshold before the page ends — pin the highlight to it then.
+      if (scrollPos + window.innerHeight >= document.documentElement.scrollHeight - 8) {
+        const navIds = new Set(
+          Array.from(navLinks).map((l) => navHash(l)),
+        );
+        for (let i = sections.length - 1; i >= 0; i -= 1) {
+          if (navIds.has(sections[i].id)) {
+            currentId = sections[i].id;
+            break;
+          }
         }
       }
     }
 
     navLinks.forEach((link) =>
-      link.classList.toggle(
-        "active",
-        link.getAttribute("href") === `#${currentId}`,
-      ),
+      link.classList.toggle("active", navHash(link) === currentId),
     );
 
     scrollTopBtn.classList.toggle("visible", scrollPos > 500);
@@ -197,27 +207,9 @@ document.addEventListener("DOMContentLoaded", () => {
   })();
 
   /* ----------------------------------------------------------
-     4. SCROLL REVEAL ANIMATIONS
+     4. STATS COUNTERS — count up when scrolled into view
      ---------------------------------------------------------- */
   if ("IntersectionObserver" in window) {
-    const revealObserver = new IntersectionObserver(
-      (entries, observer) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            entry.target.classList.add("visible");
-            observer.unobserve(entry.target); // animate only once
-          }
-        });
-      },
-      { threshold: 0.15 },
-    );
-    document
-      .querySelectorAll(".reveal")
-      .forEach((el) => revealObserver.observe(el));
-
-    /* --------------------------------------------------------
-       5. STATS COUNTERS — count up when scrolled into view
-       -------------------------------------------------------- */
     const statObserver = new IntersectionObserver(
       (entries, observer) => {
         entries.forEach((entry) => {
@@ -246,17 +238,14 @@ document.addEventListener("DOMContentLoaded", () => {
       .querySelectorAll(".stat-number")
       .forEach((el) => statObserver.observe(el));
   } else {
-    // Very old browser fallback: show everything immediately
-    document
-      .querySelectorAll(".reveal")
-      .forEach((el) => el.classList.add("visible"));
+    // Very old browser fallback: show the final numbers immediately
     document.querySelectorAll(".stat-number").forEach((el) => {
       el.textContent = statTargets[el.dataset.stat] || 0;
     });
   }
 
   /* ----------------------------------------------------------
-     6. TYPEWRITER EFFECT — hero tagline
+     6. TYPEWRITER EFFECT — hero tagline (home page only)
      ---------------------------------------------------------- */
   const phrases = [
     "Building database-driven web applications with Python and Flask.",
@@ -267,7 +256,7 @@ document.addEventListener("DOMContentLoaded", () => {
   let charIndex = 0;
   let deleting = false;
 
-  (function type() {
+  function runTypewriter() {
     const phrase = phrases[phraseIndex];
     typewriterEl.textContent = phrase.slice(0, charIndex);
 
@@ -283,8 +272,10 @@ document.addEventListener("DOMContentLoaded", () => {
     } else {
       charIndex += deleting ? -1 : 1;
     }
-    setTimeout(type, delay);
-  })();
+    setTimeout(runTypewriter, delay);
+  }
+
+  if (typewriterEl) runTypewriter();
 
   /* ----------------------------------------------------------
      7. CASE STUDY MODAL
@@ -300,15 +291,15 @@ document.addEventListener("DOMContentLoaded", () => {
       alt: "Restaurant Point of Sale System dashboard screenshot",
       body: `
         <h4>Overview</h4>
-        <p>A full-featured POS system built with Python Flask and PostgreSQL to streamline daily operations
-           for small-to-medium restaurants — covering orders, inventory, reporting, and billing.</p>
+        <p>A full-featured POS system built with Python Flask and PostgreSQL for small-to-medium
+           restaurants, covering orders, inventory, reporting and billing.</p>
         <h4>Problem</h4>
         <p>Small and medium restaurants often rely on manual order tracking, paper-based
            records, and disconnected inventory management. This leads to order errors,
            stock discrepancies, and difficulty tracking daily sales.</p>
         <h4>Solution</h4>
         <p>A web-based point-of-sale system that centralizes order entry, tracks inventory
-           in real time, generates sales reports, and produces PDF invoices — all in one
+           in real time, generates sales reports, and produces PDF invoices, all in one
            application built for daily restaurant operations.</p>
         <h4>My Role</h4>
         <p>Designed the normalized database schema, developed the front end with Bootstrap,
@@ -337,7 +328,7 @@ document.addEventListener("DOMContentLoaded", () => {
            receipts, and gives administrators real-time visibility into outstanding balances.</p>
         <h4>Problem</h4>
         <p>Schools tracking fees manually face lost receipts, no visibility into outstanding
-           balances, and time-consuming financial reporting — often relying on spreadsheets
+           balances, and time-consuming financial reporting, often relying on spreadsheets
            that are hard to audit and maintain.</p>
         <h4>Solution</h4>
         <p>A web-based billing system that manages student registrations, fee structures,
@@ -358,7 +349,7 @@ document.addEventListener("DOMContentLoaded", () => {
     hospital: {
       category: "Web Application · Database Design",
       title: "Hospital Management System",
-      image: "assets/Dashboard.png",
+      image: "assets/hospital.png",
       alt: "Hospital Management System application dashboard screenshot",
       body: `
         <h4>Overview</h4>
@@ -384,36 +375,103 @@ document.addEventListener("DOMContentLoaded", () => {
       `,
     },
     madaraka: {
-      category: "Graphic Design · Branding",
-      title: "Madaraka Day School Campaign Poster",
+      category: "Graphic Design · Print Design",
+      title: "Madaraka Day Intake Poster",
       image: "assets/HAPPY MADARAKA DAY.png",
-      alt: "Madaraka Day school campaign poster",
+      alt: "Ndia Technical and Vocational College Madaraka Day intake poster",
       body: `
-        <h4>Design Brief</h4>
-        <p>Create a patriotic, eye-catching poster for a school's Madaraka Day celebration,
-           shared digitally and printed for display.</p>
+        <h4>Overview</h4>
+        <p>An intake poster for a technical college's May intake, built around Kenya's
+           Madaraka Day celebrations and shared digitally as well as in print.</p>
+        <h4>Brief</h4>
+        <p>Announce the open intake while marking Madaraka Day.</p>
         <h4>Approach</h4>
         <ul>
-          <li>Built around Kenya's national colors for instant recognition</li>
-          <li>Bold typography hierarchy for readability at a distance</li>
-          <li>Optimized for both print and social media formats</li>
+          <li>National colours and a flag motif for instant recognition</li>
+          <li>Two-line masthead so the college name and greeting read first</li>
+          <li>Course list split into two columns to keep every programme scannable</li>
+          <li>Contact and location details placed in a closing footer band</li>
         </ul>
       `,
     },
-    openday: {
+    courses: {
       category: "Graphic Design · Print Design",
-      title: "School Open Day Marketing Poster",
+      title: "Courses Offered Poster",
       image: "assets/School-poster-PNG.png",
-      alt: "School open day marketing poster",
+      alt: "Ndia Technical and Vocational College courses offered poster",
       body: `
-        <h4>Design Brief</h4>
-        <p>A recruitment poster for school open day events aimed at prospective students
-           and their parents.</p>
+        <h4>Overview</h4>
+        <p>A programme poster showing the college campus, its workshops and the full list
+           of courses on offer.</p>
+        <h4>Brief</h4>
+        <p>Show prospective students what is studied on campus and where it is studied.</p>
         <h4>Approach</h4>
         <ul>
-          <li>Clean layout with clear information hierarchy</li>
-          <li>Vibrant but professional color palette</li>
-          <li>Key details (date, venue, contact) placed for quick scanning</li>
+          <li>Campus and workshop photography to build confidence in the facilities</li>
+          <li>Course list grouped under one heading for quick scanning</li>
+          <li>Intake dates and contact details in a high-contrast footer band</li>
+          <li>Colour-blocked footer to separate the call to action from the imagery</li>
+        </ul>
+      `,
+    },
+    greenharvest: {
+      category: "Graphic Design · Branding",
+      title: "Green Harvest Product Poster",
+      image: "assets/STARTUP COMPANY DESIGN-JPEG.jpg",
+      alt: "Green Harvest fruit juice brand poster",
+      body: `
+        <h4>Overview</h4>
+        <p>A brand poster for Green Harvest, a fruit juice line, built around a hero shot
+           of the product range.</p>
+        <h4>Brief</h4>
+        <p>Introduce the juice range with a poster that reads as fresh at a glance.</p>
+        <h4>Approach</h4>
+        <ul>
+          <li>Green and white palette kept consistent with the packaging</li>
+          <li>Full-bleed product shot with fruit accents around it</li>
+          <li>Four feature badges stacked in a single column</li>
+          <li>Tagline band closing the layout at the base</li>
+        </ul>
+      `,
+    },
+    businesscard: {
+      category: "Graphic Design · Branding",
+      title: "JAX Tech Solutions Business Card",
+      image: "assets/business-card-2.png",
+      alt: "JAX Tech Solutions business card back with contact details and QR code",
+      body: `
+        <h4>Overview</h4>
+        <p>A two-sided business card for JAX Tech Solutions, a web development and digital
+           solutions service, used for client meetings and events.</p>
+        <h4>Brief</h4>
+        <p>Carry the brand colours and the essentials on a standard card that works printed
+           and shared as a photo.</p>
+        <h4>Approach</h4>
+        <ul>
+          <li>Deep teal, red and gold palette taken from the logo</li>
+          <li>Angular corner shapes framing a clean white field</li>
+          <li>Logo and service line on the front; name, role and QR code on the back</li>
+          <li>Portrait kept small so the name and role read first</li>
+        </ul>
+      `,
+    },
+    talentnight: {
+      category: "Graphic Design · Infographic",
+      title: "Talent Night 2026 Infographic",
+      image: "assets/Innovative_infographic.png",
+      alt: "County Youth Council Talent Night 2026 infographic",
+      body: `
+        <h4>Overview</h4>
+        <p>A long-form infographic recapping the County Youth Council's Talent Night 2026
+           for attendees, partners and the wider public.</p>
+        <h4>Brief</h4>
+        <p>Turn the event's results into a summary worth sharing.</p>
+        <h4>Approach</h4>
+        <ul>
+          <li>Dark night-time palette with gold accents to match the event branding</li>
+          <li>Three headline figures set in a row so the scale reads immediately</li>
+          <li>Impact statement and audience feedback given their own separated blocks</li>
+          <li>Event details and contact line in the closing footer band</li>
         </ul>
       `,
     },
@@ -421,9 +479,10 @@ document.addEventListener("DOMContentLoaded", () => {
 
   let lastFocused = null; // element to restore focus to when modal closes
 
-  document.querySelectorAll(".case-study-btn").forEach((btn) => {
+  document.querySelectorAll("[data-project], [data-design]").forEach((btn) => {
     btn.addEventListener("click", () => {
-      const study = caseStudies[btn.dataset.project];
+      const key = btn.dataset.project || btn.dataset.design;
+      const study = caseStudies[key];
       if (!study) return;
       lastFocused = btn;
       modalCategory.textContent = study.category;
@@ -457,11 +516,15 @@ document.addEventListener("DOMContentLoaded", () => {
   /* ----------------------------------------------------------
      8. LIGHTBOX — full-screen image viewer
      ---------------------------------------------------------- */
-  function openLightbox() {
-    lightboxImg.src = modalImage.src;
-    lightboxImg.alt = modalImage.alt;
+  let lastLightboxFocus = null; // element to restore focus to when lightbox closes
+
+  function openLightbox(src, alt) {
+    lightboxImg.src = src || modalImage.src;
+    lightboxImg.alt = alt || modalImage.alt;
     lightbox.classList.add("open");
     document.body.classList.add("no-scroll");
+    lastLightboxFocus = document.activeElement;
+    lightboxClose.focus();
   }
   function closeLightbox() {
     lightbox.classList.remove("open");
@@ -469,9 +532,13 @@ document.addEventListener("DOMContentLoaded", () => {
     if (!modal.classList.contains("open")) {
       document.body.classList.remove("no-scroll");
     }
+    if (lastLightboxFocus) {
+      lastLightboxFocus.focus(); // return focus to whatever opened it
+      lastLightboxFocus = null;
+    }
   }
 
-  modalImageTrigger.addEventListener("click", openLightbox);
+  modalImageTrigger.addEventListener("click", () => openLightbox());
   modalImageTrigger.addEventListener("keydown", (e) => {
     if (e.key === "Enter" || e.key === " ") {
       e.preventDefault();
@@ -483,43 +550,54 @@ document.addEventListener("DOMContentLoaded", () => {
   lightbox.addEventListener("click", (e) => {
     if (e.target === lightbox) closeLightbox();
   });
+
+  /* Design gallery: each poster opens full size in the same lightbox */
+  document.querySelectorAll(".design-card").forEach((card) => {
+    card.addEventListener("click", () => {
+      const img = card.querySelector("img");
+      if (img) openLightbox(img.src, img.alt);
+    });
+  });
   document.addEventListener("keydown", (e) => {
     if (e.key === "Escape" && lightbox.classList.contains("open")) closeLightbox();
   });
 
   /* ----------------------------------------------------------
      9. CONTACT FORM — sends to Formspree + thank-you message
+        (home page only)
      ---------------------------------------------------------- */
-  contactForm.addEventListener("submit", async (e) => {
-    e.preventDefault();
+  if (contactForm) {
+    contactForm.addEventListener("submit", async (e) => {
+      e.preventDefault();
 
-    if (!contactForm.checkValidity()) {
-      contactForm.reportValidity();
-      return;
-    }
-
-    const formData = new FormData(contactForm);
-
-    try {
-      const response = await fetch(contactForm.action, {
-        method: "POST",
-        body: formData,
-        headers: {
-          Accept: "application/json",
-        },
-      });
-
-      if (response.ok) {
-        formSuccess.hidden = false;
-        contactForm.reset();
-        setTimeout(() => (formSuccess.hidden = true), 6000);
-      } else {
-        alert("Oops! Something went wrong. Please try again.");
+      if (!contactForm.checkValidity()) {
+        contactForm.reportValidity();
+        return;
       }
-    } catch (error) {
-      alert("Network error. Please check your connection and try again.");
-    }
-  });
+
+      const formData = new FormData(contactForm);
+
+      try {
+        const response = await fetch(contactForm.action, {
+          method: "POST",
+          body: formData,
+          headers: {
+            Accept: "application/json",
+          },
+        });
+
+        if (response.ok) {
+          formSuccess.hidden = false;
+          contactForm.reset();
+          setTimeout(() => (formSuccess.hidden = true), 6000);
+        } else {
+          alert("Oops! Something went wrong. Please try again.");
+        }
+      } catch (error) {
+        alert("Network error. Please check your connection and try again.");
+      }
+    });
+  }
 
   /* ----------------------------------------------------------
      10. SCROLL-TO-TOP BUTTON
@@ -527,4 +605,24 @@ document.addEventListener("DOMContentLoaded", () => {
   scrollTopBtn.addEventListener("click", () => {
     window.scrollTo({ top: 0, behavior: "smooth" });
   });
+
+  /* ----------------------------------------------------------
+     11. SUB-PAGE BACK BUTTON (projects.html, designs.html)
+       Returns to wherever the visitor came from. On a direct
+       visit (no referrer) it falls back to the home page.
+     ---------------------------------------------------------- */
+  const pageBack = document.getElementById("page-back");
+
+  if (pageBack) {
+    pageBack.addEventListener("click", () => {
+      const cameFromSite =
+        document.referrer && document.referrer.startsWith(window.location.origin);
+
+      if (cameFromSite && window.history.length > 1) {
+        window.history.back();
+      } else {
+        window.location.href = "index.html";
+      }
+    });
+  }
 });

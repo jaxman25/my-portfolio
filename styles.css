@@ -25,11 +25,9 @@
      16 Contact
      17 Footer
      18 Scroll-to-top
-     19 Scroll reveal
-     20 Modal + lightbox
+     19 Modal + lightbox
+     20 Sub-pages (projects.html, designs.html)
      21 Responsive (layout-only overrides)
-   NOTE: scroll-reveal hiding is scoped to `html.js` so content
-   is always visible even if JavaScript fails to load.
    ============================================================ */
 
 /* ---------- 1. TOKENS (Section 14: light palette default) ---------- */
@@ -60,6 +58,10 @@
   --shadow-xs: 0 1px 2px rgba(15, 23, 42, 0.06);
   --shadow-sm: 0 2px 8px rgba(15, 23, 42, 0.08);
   --shadow-md: 0 8px 20px rgba(15, 23, 42, 0.1);
+
+  /* Fonts: body in Inter, headings/display in IBM Plex Sans so the page
+     is not set end to end in a single typeface. */
+  --font-display: "IBM Plex Sans", "Segoe UI", system-ui, sans-serif;
 
   /* Type scale (Section 16) */
   --fs-hero: clamp(2.1rem, 1.2rem + 3.6vw, 3.5rem);   /* ~34 → 56px */
@@ -146,9 +148,17 @@ h2,
 h3,
 h4,
 h5 {
+  font-family: var(--font-display);
   font-weight: 600;
   line-height: 1.25;
   color: var(--text-primary);
+}
+
+/* Display elements that should match the heading face */
+.logo-text,
+.stat-number,
+.step-number {
+  font-family: var(--font-display);
 }
 
 img {
@@ -399,11 +409,6 @@ main:focus {
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
   }
-  .js .reveal {
-    opacity: 1;
-    transform: none;
-    transition: none;
-  }
 }
 
 /* ---------- 5. NAVBAR (Section 18) ---------- */
@@ -563,16 +568,25 @@ main:focus {
   transform: translateY(-7px) rotate(-45deg);
 }
 
-/* Overlay behind mobile drawer */
+/* Overlay behind mobile drawer: dims + blurs the page behind the open drawer.
+   Kept outside the navbar in the markup so `position: fixed` resolves against
+   the viewport (an ancestor with backdrop-filter becomes the containing block). */
 .nav-overlay {
-  display: none;
   position: fixed;
   inset: 0;
   z-index: 999;
-  background: rgba(15, 23, 42, 0.45);
+  background: rgba(15, 23, 42, 0.5);
+  backdrop-filter: blur(6px) saturate(115%);
+  -webkit-backdrop-filter: blur(6px) saturate(115%);
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    opacity 0.25s ease,
+    visibility 0.25s ease;
 }
 .nav-overlay.active {
-  display: block;
+  opacity: 1;
+  visibility: visible;
 }
 
 /* ---------- 6. HERO (Section 3) ---------- */
@@ -898,8 +912,8 @@ main:focus {
 }
 
 .edu-icon {
-  width: 48px;
-  height: 48px;
+  width: 56px;
+  height: 56px;
   flex-shrink: 0;
   border-radius: var(--r);
   background: var(--accent-soft);
@@ -908,6 +922,15 @@ main:focus {
   place-items: center;
   font-size: 1.2rem;
   color: var(--accent);
+}
+/* College crest replaces the generic icon: fills the tile without cropping
+   and keeps the transparent PNG readable on both themes. */
+.edu-icon img {
+  width: 100%;
+  height: 100%;
+  padding: 4px;
+  object-fit: contain;
+  border-radius: calc(var(--r) - 2px);
 }
 
 .edu-content {
@@ -994,10 +1017,20 @@ main:focus {
 }
 
 .project-image {
+  position: relative;
+  display: block;
+  width: 100%;
   aspect-ratio: 16 / 10; /* Section 20: consistent landscape screenshots */
-  background: var(--bg-primary);
+  padding: 0;
+  border: 0;
   border-bottom: 1px solid var(--border);
+  background: var(--bg-primary);
   overflow: hidden;
+  cursor: pointer;
+}
+.project-image:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: -2px;
 }
 .project-image img {
   width: 100%;
@@ -1043,78 +1076,85 @@ main:focus {
 }
 
 /* ---------- 12. DESIGN WORK (Section 10 — secondary) ---------- */
+/* Image-only gallery: the card IS the poster frame, so the artwork fills it
+   edge to edge (no text block under it). The grid is self-justifying — every
+   column is as wide as its artwork's native ratio demands, so all four
+   designs share one height and none of them is cropped or letterboxed.
+   Keep the fr values below in sync with the cards' aspect-ratios. */
 .design-grid {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 20px;
+  grid-template-columns: 0.7071fr 0.7071fr 0.7071fr 0.3966fr;
+  gap: 24px;
+  align-items: start;
 }
-/* Two real posters balance the 4-column row until assets 3–4 arrive */
-.design-card--wide {
-  grid-column: span 2;
+
+/* A-series portrait posters (1587×2245, 2480×3508, 598×843) */
+.design-card--poster {
+  aspect-ratio: 0.7071;
+}
+/* Tall event infographic (804×2027) */
+.design-card--tall {
+  aspect-ratio: 0.3966;
 }
 
 .design-card {
-  display: flex;
-  flex-direction: column;
-  background: var(--bg-card);
+  position: relative;
+  display: block;
+  width: 100%;
+  padding: 0;
   border: 1px solid var(--border);
   border-radius: var(--r-md);
+  background: var(--bg-primary);
   overflow: hidden;
+  cursor: zoom-in;
   transition:
     border-color var(--ease),
-    box-shadow var(--ease);
+    box-shadow var(--ease),
+    transform var(--ease);
 }
 .design-card:hover {
   border-color: var(--border-strong);
-  box-shadow: var(--shadow-xs);
+  box-shadow: var(--shadow-sm);
+  transform: translateY(-2px);
+}
+.design-card:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
 }
 
 .design-image {
-  aspect-ratio: 16 / 9;
-  overflow: hidden;
-  background: var(--bg-primary);
-}
-.design-image img {
   width: 100%;
   height: 100%;
-  object-fit: cover;
+  object-fit: contain; /* never crops the artwork */
   transition: transform 0.25s ease;
 }
-.design-card:hover .design-image img {
+.design-card:hover .design-image {
   transform: scale(1.02);
 }
 
-.design-body {
-  padding: 18px;
-}
-
-.design-category {
-  display: block;
+/* Shared media badge: hints that a project screenshot or design opens
+   something bigger (case study modal / lightbox). */
+.media-zoom {
+  position: absolute;
+  right: 10px;
+  bottom: 10px;
+  width: 32px;
+  height: 32px;
+  border-radius: var(--r);
+  background: rgba(15, 23, 42, 0.7);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  display: grid;
+  place-items: center;
+  color: #fff;
   font-size: 0.75rem;
-  font-weight: 600;
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
-  color: var(--accent);
-  margin-bottom: 6px;
+  opacity: 0;
+  transition: opacity var(--ease);
 }
-
-.design-body h3 {
-  font-size: 1rem;
-  font-weight: 600;
-  margin-bottom: 8px;
-}
-
-.design-body p {
-  color: var(--text-secondary);
-  font-size: var(--fs-xs);
-  line-height: 1.5;
-  margin-bottom: 12px;
-}
-
-.design-tags {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px;
+.project-image:hover .media-zoom,
+.project-image:focus-visible .media-zoom,
+.design-card:hover .media-zoom,
+.design-card:focus-visible .media-zoom {
+  opacity: 1;
 }
 
 /* ---------- 13. SERVICES (Section 12) ---------- */
@@ -1262,6 +1302,20 @@ main:focus {
   align-items: flex-end;
   gap: 14px;
   flex-shrink: 0;
+}
+.cta-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+/* WhatsApp: brand green so clients recognise the channel instantly */
+.btn-whatsapp {
+  background: #25d366;
+  color: #052e16;
+}
+.btn-whatsapp:hover {
+  background: #1fbe59;
+  transform: translateY(-1px);
 }
 .cta-links {
   display: flex;
@@ -1517,22 +1571,7 @@ main:focus {
   transform: translateY(-2px);
 }
 
-/* ---------- 19. SCROLL REVEAL (Section 25: subtle fade only) ----------
-   IMPORTANT: only hide elements when JS is available (html.js).
-   Without JS the page is fully visible — no blank sections. */
-.js .reveal {
-  opacity: 0;
-  transform: translateY(12px);
-  transition:
-    opacity 0.5s ease,
-    transform 0.5s ease;
-}
-.js .reveal.visible {
-  opacity: 1;
-  transform: translateY(0);
-}
-
-/* ---------- 20. CASE STUDY MODAL + LIGHTBOX ---------- */
+/* ---------- 19. CASE STUDY MODAL + LIGHTBOX ---------- */
 .modal {
   position: fixed;
   inset: 0;
@@ -1734,6 +1773,152 @@ main:focus {
   }
 }
 
+/* ---------- 20. SUB-PAGES (projects.html, designs.html) ---------- */
+/* Both pages reuse the home sections, so only the page header and the
+   wider grids below are new. Top padding keeps content clear of the
+   fixed navbar. */
+.page-section {
+  padding-top: calc(var(--nav-h) + 56px);
+}
+.page-head {
+  max-width: 720px;
+  margin: 0 auto 48px;
+  text-align: center;
+}
+.page-title {
+  font-size: var(--fs-section);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  margin-bottom: 12px;
+}
+.page-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 48px;
+}
+
+/* All-projects page: two wider cards per row (the 1-column rules in the
+   responsive section still apply below 641px). */
+.projects-grid--wide {
+  grid-template-columns: repeat(2, 1fr);
+}
+
+/* All-designs page: three posters per row, the tall infographic centred
+   across the full width underneath. */
+.design-gallery {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+}
+.design-item {
+  display: flex;
+  flex-direction: column;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--r-md);
+  overflow: hidden;
+  transition:
+    border-color var(--ease),
+    box-shadow var(--ease),
+    transform var(--ease);
+}
+.design-item:hover {
+  border-color: var(--border-strong);
+  box-shadow: var(--shadow-sm);
+  transform: translateY(-2px);
+}
+/* The card already draws the frame; drop its own border inside the item. */
+.design-item .design-card {
+  border: 0;
+  border-bottom: 1px solid var(--border);
+  border-radius: 0;
+}
+.design-item-body {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  padding: var(--card-pad);
+}
+.design-item-body h3 {
+  font-size: var(--fs-card-title);
+  font-weight: 600;
+  margin-bottom: 8px;
+}
+.design-item-body p {
+  color: var(--text-secondary);
+  font-size: var(--fs-xs);
+  line-height: 1.55;
+  margin-bottom: 16px;
+}
+.design-item-actions {
+  margin-top: auto;
+}
+.design-item--feature {
+  grid-column: 1 / -1;
+  justify-self: center;
+  width: min(380px, 100%);
+}
+
+/* Business card pair: front and back shown side by side on one row so the
+   two sides read as a single piece of work. */
+.design-item--pair {
+  grid-column: 1 / -1;
+  justify-self: center;
+  width: min(860px, 100%);
+}
+.design-pair {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+  padding: var(--card-pad);
+  background: var(--bg-primary);
+  border-bottom: 1px solid var(--border);
+}
+.design-item .design-card--brand {
+  aspect-ratio: 1062 / 600; /* native card size */
+  border: 1px solid var(--border);
+  border-radius: var(--r);
+  box-shadow: var(--shadow-sm);
+}
+
+/* Fixed back button on the sub-pages: sits in the page's top padding, so it
+   never affects the layout of the content underneath it. */
+.page-back {
+  position: fixed;
+  top: calc(var(--nav-h) + 10px);
+  left: max(16px, calc((100% - 1200px) / 2 - 60px));
+  z-index: 900;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 14px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--nav-bg);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  color: var(--text-secondary);
+  font-size: var(--fs-xs);
+  font-weight: 500;
+  line-height: 1;
+  cursor: pointer;
+  transition:
+    color var(--ease),
+    border-color var(--ease),
+    background var(--ease);
+}
+.page-back:hover {
+  color: var(--text-primary);
+  border-color: var(--border-strong);
+  background: var(--bg-card);
+}
+.page-back:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
 /* ============================================================
    21. RESPONSIVE (Section 19) — layout-only overrides.
    Typography scales via clamp(); token overrides handle density,
@@ -1790,8 +1975,12 @@ main:focus {
   .design-grid {
     grid-template-columns: repeat(2, 1fr); /* tablet: 2-column design */
   }
-  .design-card--wide {
-    grid-column: span 1;
+  .design-gallery {
+    grid-template-columns: repeat(2, 1fr); /* tablet: 2-column gallery */
+  }
+  /* Match the poster frame so the 2×2 grid stays even */
+  .design-card--tall {
+    aspect-ratio: 0.7071;
   }
 
   .skills-grid,
@@ -1934,6 +2123,9 @@ main:focus {
     align-items: flex-start;
     width: 100%;
   }
+  .cta-buttons {
+    width: 100%;
+  }
 
   .contact-form {
     padding: 24px;
@@ -1971,6 +2163,7 @@ main:focus {
   .copyright,
   .footer-nav {
     justify-self: center;
+    align-items: center;
   }
 
   .scroll-down {
@@ -2005,9 +2198,21 @@ main:focus {
 
   .projects-grid,
   .design-grid,
+  .design-gallery,
   .skills-grid,
   .services-grid {
     grid-template-columns: 1fr; /* mobile: 1-column everywhere */
+  }
+  /* Stack the two card sides so each stays legible on a narrow screen */
+  .design-pair {
+    grid-template-columns: 1fr;
+  }
+  .page-back {
+    padding: 8px 12px;
+  }
+  /* Back to the artwork's own proportions so nothing is letterboxed */
+  .design-card--tall {
+    aspect-ratio: 0.3966;
   }
 
   .form-row {
@@ -2088,6 +2293,9 @@ main:focus {
   }
   .cta-links {
     gap: 14px;
+  }
+  .cta-buttons .btn {
+    width: 100%;
   }
 
   .info-item {

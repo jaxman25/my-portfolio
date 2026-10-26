@@ -16,11 +16,11 @@
   <meta property="og:url" content="https://johnbundiportfolio.netlify.app/" />
   <meta property="og:image" content="https://johnbundiportfolio.netlify.app/assets/Restaurant%20POS.png" />
 
-  <!-- Font: Inter (single family for the whole site) -->
+  <!-- Fonts: Inter for body text, IBM Plex Sans for headings -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
-    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+    href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap"
     rel="stylesheet"
   />
 
@@ -31,10 +31,6 @@
   />
 
   <link rel="stylesheet" href="styles.css" />
-
-  <!-- Flag JS availability ASAP: scroll-reveal styles only apply when JS runs,
-       so content is ALWAYS visible even if script.js fails to load. -->
-  <script>document.documentElement.classList.add("js");</script>
 </head>
 <body>
 
@@ -74,15 +70,19 @@
         </button>
       </div>
     </nav>
-    <div class="nav-overlay" id="nav-overlay"></div>
   </header>
+
+  <!-- Overlay behind the mobile drawer: dims + blurs the page behind it.
+       Lives outside the navbar on purpose — the navbar uses backdrop-filter,
+       which would make it the containing block for a fixed-position overlay. -->
+  <div class="nav-overlay" id="nav-overlay"></div>
 
   <main id="main" tabindex="-1">
 
     <!-- ===================== SECTION 1: HERO (Section 3) ===================== -->
     <section id="home" class="hero">
       <div class="hero-wrapper">
-        <div class="hero-content reveal">
+        <div class="hero-content">
           <p class="hero-greeting">Hello, I'm <span class="highlight">JOHN BUNDI</span></p>
           <h1 class="hero-title">Full-Stack Developer<br />Building Business Systems &amp; Web Applications</h1>
 
@@ -92,8 +92,8 @@
 
           <p class="hero-subtext">
             I build practical, database-driven web applications using Python, Flask, JavaScript,
-            PostgreSQL, MySQL, HTML, and CSS — systems that handle real business operations like
-            billing, inventory, and reporting.
+            PostgreSQL, MySQL, HTML, and CSS. The systems handle real business operations
+            like billing, inventory, and reporting.
           </p>
 
           <div class="hero-buttons">
@@ -115,10 +115,10 @@
           </div>
         </div>
 
-        <div class="hero-photo reveal">
+        <div class="hero-photo">
           <div class="hero-photo-inner">
             <div class="hero-avatar">
-              <img src="assets/me.jpg" alt="John Murenga Bundi — Full-Stack Web Developer" />
+              <img src="assets/me.jpg" alt="John Murenga Bundi, full-stack web developer" />
             </div>
           </div>
         </div>
@@ -160,35 +160,35 @@
     <section id="about" class="section about">
       <div class="container">
         <div class="about-grid">
-          <div class="about-text reveal">
+          <div class="about-text">
             <p class="section-label">About Me</p>
             <h2 class="about-heading">I Build Practical Web Applications for Real Business Needs</h2>
             <p>
-              I build database-driven web applications for businesses and organizations — systems
-              that handle real operational work like restaurant orders, student billing, and patient
-              records, where reliable data handling and clear interfaces matter.
+              I build database-driven web applications for businesses and organizations:
+              systems that handle real operational work like restaurant orders, student billing,
+              and patient records, where reliable data handling and clear interfaces matter.
             </p>
             <p>
               My stack is practical and focused: Python and Flask for backend logic, JavaScript for
-              interactive frontends, and PostgreSQL or MySQL for structured data. I work through the
-              full development cycle — from database schema design through frontend implementation
-              and testing.
+              interactive frontends, and PostgreSQL or MySQL for structured data. I work through
+              the full development cycle, from database schema design through frontend
+              implementation and testing.
             </p>
             <p>
-              Alongside development, I take on graphic design work — branding, posters, and
+              Alongside development, I take on graphic design work: branding, posters, and
               promotional materials. It's a secondary skill that supports my development work by
               keeping me focused on clear, usable interfaces.
             </p>
             <a href="#skills" class="text-link">Learn More About Me <span aria-hidden="true">→</span></a>
           </div>
 
-          <div class="capability-card reveal">
+          <div class="capability-card">
             <ul class="capability-list">
               <li class="capability-item">
                 <span class="cap-icon"><i class="fa-solid fa-server" aria-hidden="true"></i></span>
                 <div class="cap-body">
                   <h3>Backend Development</h3>
-                  <p>Server-side logic with Python and Flask — authentication, user roles, and business rules.</p>
+                  <p>Server-side logic with Python and Flask: authentication, user roles, and business rules.</p>
                 </div>
               </li>
               <li class="capability-item">
@@ -216,7 +216,7 @@
                 <span class="cap-icon"><i class="fa-solid fa-palette" aria-hidden="true"></i></span>
                 <div class="cap-body">
                   <h3>Graphic Design</h3>
-                  <p>Branding, posters, and print materials — a secondary skill alongside my development work.</p>
+                  <p>Branding, posters, and print materials produced with Adobe Illustrator and GIMP.</p>
                 </div>
               </li>
             </ul>
@@ -228,12 +228,12 @@
     <!-- ===================== SECTION 3: SKILLS (Section 11) ===================== -->
     <section id="skills" class="section skills">
       <div class="container">
-        <p class="section-label reveal">My Skills</p>
-        <h2 class="section-title reveal">Technologies &amp; Tools</h2>
-        <p class="section-subtitle reveal">Technologies I use to build web applications and digital solutions.</p>
+        <p class="section-label">My Skills</p>
+        <h2 class="section-title">Technologies &amp; Tools</h2>
+        <p class="section-subtitle">Technologies and tools I use to build web applications.</p>
 
         <div class="skills-grid">
-          <div class="skill-col reveal" data-dev-domain>
+          <div class="skill-col" data-dev-domain>
             <span class="skill-icon"><i class="fa-solid fa-code" aria-hidden="true"></i></span>
             <h3 class="skill-heading">Frontend</h3>
             <ul class="skill-list">
@@ -245,7 +245,7 @@
             </ul>
           </div>
 
-          <div class="skill-col reveal" data-dev-domain>
+          <div class="skill-col" data-dev-domain>
             <span class="skill-icon"><i class="fa-solid fa-server" aria-hidden="true"></i></span>
             <h3 class="skill-heading">Backend</h3>
             <ul class="skill-list">
@@ -254,7 +254,7 @@
             </ul>
           </div>
 
-          <div class="skill-col reveal" data-dev-domain>
+          <div class="skill-col" data-dev-domain>
             <span class="skill-icon"><i class="fa-solid fa-database" aria-hidden="true"></i></span>
             <h3 class="skill-heading">Database</h3>
             <ul class="skill-list">
@@ -265,7 +265,7 @@
             </ul>
           </div>
 
-          <div class="skill-col reveal">
+          <div class="skill-col">
             <span class="skill-icon"><i class="fa-solid fa-screwdriver-wrench" aria-hidden="true"></i></span>
             <h3 class="skill-heading">Tools</h3>
             <ul class="skill-list">
@@ -275,7 +275,7 @@
             </ul>
           </div>
 
-          <div class="skill-col reveal">
+          <div class="skill-col">
             <span class="skill-icon"><i class="fa-solid fa-pen-ruler" aria-hidden="true"></i></span>
             <h3 class="skill-heading">Design</h3>
             <ul class="skill-list">
@@ -291,12 +291,12 @@
     <!-- ===================== SECTION 4: EDUCATION (kept from existing site) ===================== -->
     <section id="education" class="section education">
       <div class="container">
-        <h2 class="section-title reveal">Education</h2>
-        <p class="section-subtitle reveal">Academic foundation supporting my technical work.</p>
+        <h2 class="section-title">Education</h2>
+        <p class="section-subtitle">Academic foundation supporting my technical work.</p>
 
-        <div class="education-card reveal">
+        <div class="education-card">
           <div class="edu-icon">
-            <i class="fa-solid fa-graduation-cap"></i>
+            <img src="assets/NdiaTVC-logo.png" alt="Ndia Technical and Vocational College crest" />
           </div>
           <div class="edu-content">
             <span class="edu-badge">Currently Enrolled</span>
@@ -329,22 +329,28 @@
             <h2 class="section-title">Featured Software Projects</h2>
             <p class="section-subtitle">Real-world applications built with Python, Flask, JavaScript, and databases.</p>
           </div>
-          <a href="https://github.com/jaxman25" target="_blank" rel="noopener" class="section-link">
+          <a href="projects.html" class="section-link">
             View All Projects <span aria-hidden="true">→</span>
           </a>
         </div>
 
         <div class="projects-grid">
           <!-- PROJECT 1: Restaurant POS System -->
-          <article class="project-card reveal">
-            <div class="project-image">
+          <article class="project-card">
+            <button
+              type="button"
+              class="project-image"
+              data-project="pos"
+              aria-label="Open case study: Restaurant Point of Sale System"
+            >
               <img
                 src="assets/Restaurant POS.png"
-                alt="Restaurant Point of Sale System — order management and sales dashboard"
+                alt="Restaurant Point of Sale System, order management and sales dashboard"
                 loading="lazy"
                 decoding="async"
               />
-            </div>
+              <span class="media-zoom" aria-hidden="true"><i class="fa-solid fa-file-lines"></i></span>
+            </button>
             <div class="project-body">
               <h3>Restaurant Point of Sale System</h3>
               <p class="project-desc">
@@ -375,15 +381,21 @@
           </article>
 
           <!-- PROJECT 2: School Billing System -->
-          <article class="project-card reveal">
-            <div class="project-image">
+          <article class="project-card">
+            <button
+              type="button"
+              class="project-image"
+              data-project="billing"
+              aria-label="Open case study: School Billing System"
+            >
               <img
                 src="assets/Dashboard.png"
-                alt="School Billing System — student records and billing dashboard"
+                alt="School Billing System, student records and billing dashboard"
                 loading="lazy"
                 decoding="async"
               />
-            </div>
+              <span class="media-zoom" aria-hidden="true"><i class="fa-solid fa-file-lines"></i></span>
+            </button>
             <div class="project-body">
               <h3>School Billing System</h3>
               <p class="project-desc">
@@ -414,15 +426,21 @@
           </article>
 
           <!-- PROJECT 3: Hospital Management System -->
-          <article class="project-card reveal">
-            <div class="project-image">
+          <article class="project-card">
+            <button
+              type="button"
+              class="project-image"
+              data-project="hospital"
+              aria-label="Open case study: Hospital Management System"
+            >
               <img
-                src="assets/Dashboard.png"
-                alt="Hospital Management System — application dashboard"
+                src="assets/hospital.png"
+                alt="Hospital Management System, application dashboard"
                 loading="lazy"
                 decoding="async"
               />
-            </div>
+              <span class="media-zoom" aria-hidden="true"><i class="fa-solid fa-file-lines"></i></span>
+            </button>
             <div class="project-body">
               <h3>Hospital Management System</h3>
               <p class="project-desc">
@@ -438,7 +456,7 @@
               </div>
 
               <div class="project-links">
-                <a href="https://github.com/jaxman25?tab=repositories" target="_blank" rel="noopener" class="btn btn-primary btn-sm">
+                <a href="https://github.com/jaxman25/hospital-management-system" target="_blank" rel="noopener" class="btn btn-primary btn-sm">
                   View Project <i class="fa-solid fa-arrow-right"></i>
                 </a>
                 <a href="https://github.com/jaxman25" target="_blank" rel="noopener" class="btn btn-outline btn-sm">
@@ -454,7 +472,11 @@
       </div>
     </section>
 
-    <!-- ===================== SECTION 6: DESIGN WORK (Section 10 — secondary) ===================== -->
+    <!-- ===================== SECTION 6: DESIGN WORK (Section 10 — secondary) =====================
+         Image-only gallery: the card IS the poster frame, so each artwork fills
+         it edge to edge. Frames use the artwork's native A-series ratio
+         (1587×2245 ≈ 1:1.414) so nothing is cropped or letterboxed.
+         Clicking a poster opens it full size in the shared lightbox. -->
     <section id="design" class="section design">
       <div class="container">
         <div class="section-head">
@@ -462,80 +484,71 @@
             <h2 class="section-title">Selected Design Work</h2>
             <p class="section-subtitle">Posters, branding, and graphics for various projects and campaigns.</p>
           </div>
-          <a href="https://github.com/jaxman25" target="_blank" rel="noopener" class="section-link">
+          <a href="designs.html" class="section-link">
             View All Design Work <span aria-hidden="true">→</span>
           </a>
         </div>
 
         <div class="design-grid">
-          <article class="design-card design-card--wide reveal">
-            <div class="design-image">
-              <img
-                src="assets/HAPPY MADARAKA DAY.png"
-                alt="Madaraka Day school celebration poster with Kenyan national colors"
-                loading="lazy"
-                decoding="async"
-              />
-            </div>
-            <div class="design-body">
-              <span class="design-category">Graphic Design · Branding</span>
-              <h3>Madaraka Day Campaign Poster</h3>
-              <p>
-                A poster designed for a school's Madaraka Day celebration, using Kenyan national
-                colors and clear typography for print and digital sharing.
-              </p>
-              <div class="design-tags">
-                <span class="tag">Adobe Illustrator</span>
-                <span class="tag">Print Design</span>
-              </div>
-            </div>
-          </article>
+          <button
+            type="button"
+            class="design-card design-card--poster"
+            title="View Madaraka Day poster full size"
+          >
+            <img
+              class="design-image"
+              src="assets/HAPPY MADARAKA DAY.png"
+              alt="Madaraka Day school celebration poster with Kenyan national colors"
+              loading="lazy"
+              decoding="async"
+            />
+            <span class="media-zoom" aria-hidden="true"><i class="fa-solid fa-expand"></i></span>
+          </button>
 
-          <article class="design-card design-card--wide reveal">
-            <div class="design-image">
-              <img
-                src="assets/School-poster-PNG.png"
-                alt="School Open Day marketing poster with clean layout and vibrant colors"
-                loading="lazy"
-                decoding="async"
-              />
-            </div>
-            <div class="design-body">
-              <span class="design-category">Graphic Design · Print Design</span>
-              <h3>School Open Day Poster</h3>
-              <p>
-                A recruitment poster for school open day events, designed with clear information
-                hierarchy for prospective students and parents.
-              </p>
-              <div class="design-tags">
-                <span class="tag">GIMP</span>
-                <span class="tag">Print Design</span>
-              </div>
-            </div>
-          </article>
+          <button
+            type="button"
+            class="design-card design-card--poster"
+            title="View School Open Day poster full size"
+          >
+            <img
+              class="design-image"
+              src="assets/School-poster-PNG.png"
+              alt="School Open Day marketing poster with clean layout and vibrant colors"
+              loading="lazy"
+              decoding="async"
+            />
+            <span class="media-zoom" aria-hidden="true"><i class="fa-solid fa-expand"></i></span>
+          </button>
 
-          <article class="design-card design-card--wide reveal">
-            <div class="design-image">
-              <img
-                src="assets/School-poster-PNG.png"
-                alt="School Open Day marketing poster with clean layout and vibrant colors"
-                loading="lazy"
-                decoding="async"
-              />
-            </div>
-            <div class="design-body">
-              <span class="design-category">Graphic Design · Print Design</span>
-              <h3>School Open Day Poster</h3>
-              <p>
-                A recruitment poster for school open day events, designed with clear information
-                hierarchy for prospective students and parents.
-              </p>
-              <div class="design-tags">
-                <span class="tag">GIMP</span>
-                <span class="tag">Print Design</span>
-              </div>
-            </div>
-          </article>
+          <button
+            type="button"
+            class="design-card design-card--poster"
+            title="View Startup Company branding poster full size"
+          >
+            <img
+              class="design-image"
+              src="assets/STARTUP COMPANY DESIGN-JPEG.jpg"
+              alt="Startup company branding poster with logo and brand identity layout"
+              loading="lazy"
+              decoding="async"
+            />
+            <span class="media-zoom" aria-hidden="true"><i class="fa-solid fa-expand"></i></span>
+          </button>
+
+          <button
+            type="button"
+            class="design-card design-card--tall"
+            title="View Talent Night 2026 infographic full size"
+          >
+            <img
+              class="design-image"
+              src="assets/Innovative_infographic.png"
+              alt="County Youth Council Talent Night 2026 infographic with event statistics and impact summary"
+              loading="lazy"
+              decoding="async"
+            />
+            <span class="media-zoom" aria-hidden="true"><i class="fa-solid fa-expand"></i></span>
+          </button>
         </div>
       </div>
     </section>
@@ -543,36 +556,36 @@
     <!-- ===================== SECTION 7: SERVICES (Section 12) ===================== -->
     <section id="services" class="section services">
       <div class="container">
-        <p class="section-label reveal">Services</p>
-        <h2 class="section-title reveal">What I Offer</h2>
-        <p class="section-subtitle reveal">Professional services to help you build and improve your digital presence.</p>
+        <p class="section-label">Services</p>
+        <h2 class="section-title">What I Offer</h2>
+        <p class="section-subtitle">What I build for clients, and what each service covers.</p>
 
         <div class="services-grid">
-          <div class="service-card reveal">
+          <div class="service-card">
             <span class="service-icon"><i class="fa-solid fa-desktop" aria-hidden="true"></i></span>
             <h3>Web Application Development</h3>
             <p>Build practical web applications for businesses and organizations.</p>
           </div>
 
-          <div class="service-card reveal">
+          <div class="service-card">
             <span class="service-icon"><i class="fa-solid fa-globe" aria-hidden="true"></i></span>
             <h3>Business Website Development</h3>
             <p>Create responsive websites for businesses and personal brands.</p>
           </div>
 
-          <div class="service-card reveal">
+          <div class="service-card">
             <span class="service-icon"><i class="fa-solid fa-database" aria-hidden="true"></i></span>
             <h3>Database Development</h3>
             <p>Design and implement structured databases for your applications.</p>
           </div>
 
-          <div class="service-card reveal">
+          <div class="service-card">
             <span class="service-icon"><i class="fa-solid fa-pen-ruler" aria-hidden="true"></i></span>
             <h3>UI/UX and Interface Design</h3>
             <p>Create clean, usable interfaces for web applications and products.</p>
           </div>
 
-          <div class="service-card reveal">
+          <div class="service-card">
             <span class="service-icon"><i class="fa-solid fa-wrench" aria-hidden="true"></i></span>
             <h3>Software Maintenance &amp; Improvements</h3>
             <p>Fix issues, improve performance and maintain existing applications.</p>
@@ -584,36 +597,36 @@
     <!-- ===================== SECTION 8: HOW I WORK (Section 13) ===================== -->
     <section id="how-i-work" class="section how-i-work">
       <div class="container">
-        <p class="section-label reveal">How I Work</p>
-        <h2 class="section-title reveal">My Development Process</h2>
-        <p class="section-subtitle reveal">A simple, effective process to turn your ideas into working solutions.</p>
+        <p class="section-label">How I Work</p>
+        <h2 class="section-title">My Development Process</h2>
+        <p class="section-subtitle">How a project moves from your brief to a working application.</p>
 
         <div class="process-grid">
-          <div class="process-step reveal">
+          <div class="process-step">
             <span class="step-number">01</span>
             <h3 class="step-title">Understand</h3>
             <p>Understand the client's requirements and problem.</p>
           </div>
 
-          <div class="process-step reveal">
+          <div class="process-step">
             <span class="step-number">02</span>
             <h3 class="step-title">Plan</h3>
             <p>Define the structure, functionality and technical approach.</p>
           </div>
 
-          <div class="process-step reveal">
+          <div class="process-step">
             <span class="step-number">03</span>
             <h3 class="step-title">Build</h3>
             <p>Develop the application using the right technologies.</p>
           </div>
 
-          <div class="process-step reveal">
+          <div class="process-step">
             <span class="step-number">04</span>
             <h3 class="step-title">Test</h3>
             <p>Test functionality, responsiveness and usability.</p>
           </div>
 
-          <div class="process-step reveal">
+          <div class="process-step">
             <span class="step-number">05</span>
             <h3 class="step-title">Deliver</h3>
             <p>Provide the finished solution and make necessary improvements.</p>
@@ -625,7 +638,7 @@
     <!-- ===================== CTA BANNER (Section 21) ===================== -->
     <section class="cta-section" aria-label="Start a project">
       <div class="container">
-        <div class="cta-banner reveal">
+        <div class="cta-banner">
           <div class="cta-text">
             <span class="cta-icon"><i class="fa-solid fa-paper-plane" aria-hidden="true"></i></span>
             <div>
@@ -634,9 +647,20 @@
             </div>
           </div>
           <div class="cta-actions">
-            <a href="#contact" class="btn btn-cta">
-              Start a Project <i class="fa-solid fa-arrow-right"></i>
-            </a>
+            <div class="cta-buttons">
+              <a href="#contact" class="btn btn-cta">
+                Start a Project <i class="fa-solid fa-arrow-right"></i>
+              </a>
+              <!-- WhatsApp: swap the number below for your own (digits only, no + or spaces) -->
+              <a
+                class="btn btn-whatsapp"
+                href="https://wa.me/254746712306?text=Hello%20John%2C%20I%27d%20like%20to%20discuss%20a%20project."
+                target="_blank"
+                rel="noopener"
+              >
+                <i class="fa-brands fa-whatsapp"></i> Chat on WhatsApp
+              </a>
+            </div>
             <div class="cta-links">
               <a href="#contact">Contact Me</a>
               <a href="https://github.com/jaxman25" target="_blank" rel="noopener">GitHub</a>
@@ -650,11 +674,11 @@
     <!-- ===================== SECTION 9: CONTACT (preserved: Formspree + existing details) ===================== -->
     <section id="contact" class="section contact">
       <div class="container">
-        <h2 class="section-title reveal">Let's Connect</h2>
-        <p class="section-subtitle reveal">Reach me directly by email or phone, or send a message using the form.</p>
+        <h2 class="section-title">Let's Connect</h2>
+        <p class="section-subtitle">Reach me directly by email or phone, or send a message using the form.</p>
 
         <div class="contact-grid">
-          <form class="contact-form reveal" id="contact-form" action="https://formspree.io/f/moeqangz" method="POST" novalidate>
+          <form class="contact-form" id="contact-form" action="https://formspree.io/f/moeqangz" method="POST" novalidate>
             <div class="form-row">
               <div class="form-group">
                 <label for="name">Name</label>
@@ -682,7 +706,7 @@
             </p>
           </form>
 
-          <aside class="contact-info reveal">
+          <aside class="contact-info">
             <div class="info-item">
               <i class="fa-solid fa-envelope"></i>
               <div>
