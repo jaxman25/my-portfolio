@@ -2,7 +2,7 @@
    PORTFOLIO STYLESHEET — redesigned
    Design system (Sections 14–17):
      · Light theme default, dark theme preserved via toggle
-     · Single font: Inter · one accent blue (#2563EB)
+     · Single font: Inter · grayscale palette (#0B0B0B to #FFFFFF)
      · Spacing scale: 4 8 12 16 24 32 48 64
      · Moderate radii, subtle borders, restrained shadows
      · No gradients, glow, blobs, glassmorphism or decorative shapes
@@ -33,31 +33,31 @@
 /* ---------- 1. TOKENS (Section 14: light palette default) ---------- */
 :root,
 [data-theme="light"] {
-  --bg-primary: #f8fafc;      /* page background (light gray) */
-  --bg-alt: #ffffff;          /* alternating sections */
-  --bg-card: #ffffff;         /* cards, form, stats band */
-  --text-primary: #0f172a;    /* dark navy/slate */
-  --text-secondary: #64748b;  /* medium gray */
-  --border: #e2e8f0;          /* light gray borders */
-  --border-strong: #cbd5e1;   /* hover borders, outline buttons */
-  --accent: #2563eb;          /* primary blue: CTAs, links, labels */
-  --accent-hover: #1d4ed8;
-  --highlight: #1d4ed8;       /* inline emphasis (hero name) */
-  --accent-soft: #eff6ff;     /* icon tiles, step circles */
-  --tag-bg: #f1f5f9;          /* tech tag pills */
-  --tag-text: #475569;
-  --nav-bg: rgba(248, 250, 252, 0.92);
-  --input-bg: #f8fafc;
-  --on-accent: #ffffff;       /* text/icons on blue */
-  --on-dark: #ffffff;         /* headings on navy banner */
-  --on-dark-muted: #cbd5e1;   /* body on navy banner */
-  --success: #15803d;
-  --success-soft: rgba(22, 163, 74, 0.08);
-  --success-border: rgba(22, 163, 74, 0.25);
-  --ring: rgba(37, 99, 235, 0.22);
-  --shadow-xs: 0 1px 2px rgba(15, 23, 42, 0.06);
-  --shadow-sm: 0 2px 8px rgba(15, 23, 42, 0.08);
-  --shadow-md: 0 8px 20px rgba(15, 23, 42, 0.1);
+  --bg-primary: #ffffff;
+  --bg-alt: #d9d9d9;
+  --bg-card: #ffffff;
+  --text-primary: #0b0b0b;
+  --text-secondary: #686868;
+  --border: #d9d9d9;
+  --border-strong: #686868;
+  --accent: #0b0b0b;
+  --accent-hover: #333333;
+  --highlight: #0b0b0b;
+  --accent-soft: #d9d9d9;
+  --tag-bg: #d9d9d9;
+  --tag-text: #333333;
+  --nav-bg: rgba(255, 255, 255, 0.92);
+  --input-bg: #d9d9d9;
+  --on-accent: #ffffff;
+  --on-dark: #ffffff;
+  --on-dark-muted: #d9d9d9;
+  --success: #333333;
+  --success-soft: rgba(51, 51, 51, 0.08);
+  --success-border: rgba(51, 51, 51, 0.25);
+  --ring: rgba(11, 11, 11, 0.22);
+  --shadow-xs: 0 1px 2px rgba(11, 11, 11, 0.06);
+  --shadow-sm: 0 2px 8px rgba(11, 11, 11, 0.08);
+  --shadow-md: 0 8px 20px rgba(11, 11, 11, 0.1);
 
   /* Fonts: body in Inter, headings/display in IBM Plex Sans so the page
      is not set end to end in a single typeface. */
@@ -88,27 +88,28 @@
 
 /* ---------- Dark theme (toggled — Section 18 keeps the toggle) ---------- */
 [data-theme="dark"] {
-  --bg-primary: #0b1120;
-  --bg-alt: #0d1526;
-  --bg-card: #111c31;
-  --text-primary: #e5eaf3;
-  --text-secondary: #94a3b8;
-  --border: #1e2b42;
-  --border-strong: #33445f;
-  --accent: #3b82f6;
-  --accent-hover: #2563eb;
-  --highlight: #60a5fa;
-  --accent-soft: rgba(59, 130, 246, 0.14);
-  --tag-bg: rgba(148, 163, 184, 0.12);
-  --tag-text: #cbd5e1;
-  --nav-bg: rgba(11, 17, 32, 0.92);
-  --input-bg: #0d1526;
+  --bg-primary: #0b0b0b;
+  --bg-alt: #1a1a1a;
+  --bg-card: #1a1a1a;
+  --text-primary: #ffffff;
+  --text-secondary: #d9d9d9;
+  --border: #333333;
+  --border-strong: #686868;
+  --accent: #ffffff;
+  --accent-hover: #d9d9d9;
+  --highlight: #ffffff;
+  --accent-soft: #333333;
+  --tag-bg: #333333;
+  --tag-text: #d9d9d9;
+  --nav-bg: rgba(11, 11, 11, 0.92);
+  --input-bg: #1a1a1a;
+  --on-accent: #0b0b0b;
   --on-dark: #ffffff;
-  --on-dark-muted: #cbd5e1;
-  --success: #4ade80;
-  --success-soft: rgba(74, 222, 128, 0.08);
-  --success-border: rgba(74, 222, 128, 0.25);
-  --ring: rgba(96, 165, 250, 0.3);
+  --on-dark-muted: #d9d9d9;
+  --success: #d9d9d9;
+  --success-soft: rgba(217, 217, 217, 0.08);
+  --success-border: rgba(217, 217, 217, 0.25);
+  --ring: rgba(255, 255, 255, 0.22);
   --shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.4);
   --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.45);
   --shadow-md: 0 8px 20px rgba(0, 0, 0, 0.5);
@@ -319,13 +320,12 @@ button {
     transform var(--ease);
 }
 .btn-primary {
-  /* Fixed deep blue: white text reaches AA (5.17:1) in BOTH themes
-     (the dark-theme accent #3b82f6 only reaches 3.68:1 with white). */
-  background: #2563eb;
+  /* Grayscale accent from the palette. */
+  background: var(--accent);
   color: var(--on-accent);
 }
 .btn-primary:hover {
-  background: #1d4ed8;
+  background: var(--accent-hover);
   transform: translateY(-1px);
   box-shadow: var(--shadow-xs);
 }
@@ -356,10 +356,10 @@ button {
 /* Primary button on the dark navy CTA banner */
 .btn-cta {
   background: var(--on-dark);
-  color: #0f172a;
+  color: #0b0b0b;
 }
 .btn-cta:hover {
-  background: #e2e8f0;
+  background: #d9d9d9;
   transform: translateY(-1px);
 }
 
@@ -390,12 +390,12 @@ main:focus {
 }
 
 ::selection {
-  background: #dbeafe;
-  color: #0f172a;
+  background: #d9d9d9;
+  color: #0b0b0b;
 }
 [data-theme="dark"] ::selection {
-  background: rgba(59, 130, 246, 0.35);
-  color: #e5eaf3;
+  background: rgba(217, 217, 217, 0.35);
+  color: #ffffff;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -1141,7 +1141,7 @@ main:focus {
   width: 32px;
   height: 32px;
   border-radius: var(--r);
-  background: rgba(15, 23, 42, 0.7);
+  background: rgba(11, 11, 11, 0.7);
   border: 1px solid rgba(255, 255, 255, 0.2);
   display: grid;
   place-items: center;
@@ -1264,7 +1264,7 @@ main:focus {
   align-items: center;
   justify-content: space-between;
   gap: 32px;
-  background: #0f172a; /* dark navy, both themes */
+  background: #0b0b0b; /* dark, both themes */
   border-radius: var(--r-lg);
   padding: 40px 48px;
 }
@@ -1278,8 +1278,8 @@ main:focus {
   width: 52px;
   height: 52px;
   border-radius: 50%;
-  background: var(--accent);
-  color: var(--on-accent);
+  background: #ffffff;
+  color: #0b0b0b;
   display: grid;
   place-items: center;
   font-size: 1.15rem;
@@ -1660,7 +1660,7 @@ main:focus {
   width: 32px;
   height: 32px;
   border-radius: var(--r);
-  background: rgba(15, 23, 42, 0.7);
+  background: rgba(11, 11, 11, 0.7);
   border: 1px solid rgba(255, 255, 255, 0.2);
   display: grid;
   place-items: center;
