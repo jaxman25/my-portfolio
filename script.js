@@ -317,63 +317,6 @@ document.addEventListener("DOMContentLoaded", () => {
            ensuring inventory counts never drift out of sync.</p>
       `,
     },
-    billing: {
-      category: "Database Management · Web App",
-      title: "School Billing System",
-      image: "assets/Dashboard.png",
-      alt: "School Billing System dashboard screenshot",
-      body: `
-        <h4>Overview</h4>
-        <p>A comprehensive billing platform that tracks student fees, generates payment
-           receipts, and gives administrators real-time visibility into outstanding balances.</p>
-        <h4>Problem</h4>
-        <p>Schools tracking fees manually face lost receipts, no visibility into outstanding
-           balances, and time-consuming financial reporting, often relying on spreadsheets
-           that are hard to audit and maintain.</p>
-        <h4>Solution</h4>
-        <p>A web-based billing system that manages student registrations, fee structures,
-           payment tracking, receipt generation, and financial reporting in a single
-           centralized platform.</p>
-        <h4>Key Features</h4>
-        <ul>
-          <li>Student registration &amp; flexible fee structures</li>
-          <li>Payment tracking with auto-generated receipts</li>
-          <li>Outstanding balance alerts</li>
-          <li>Monthly/yearly financial reports</li>
-        </ul>
-        <h4>Outcome</h4>
-        <p>Replaced spreadsheet-based fee tracking with an auditable, centralized system,
-           dramatically reducing manual bookkeeping time.</p>
-      `,
-    },
-    hospital: {
-      category: "Web Application · Database Design",
-      title: "Hospital Management System",
-      image: "assets/hospital.png",
-      alt: "Hospital Management System application dashboard screenshot",
-      body: `
-        <h4>Overview</h4>
-        <p>A web-based hospital management application designed to organize patient information,
-           support administrative workflows, and provide structured data management for
-           healthcare operations.</p>
-        <h4>Problem</h4>
-        <p>Healthcare facilities need organized systems to manage patient records, appointments,
-           and operational data without relying on fragmented paper records or disconnected
-           spreadsheets.</p>
-        <h4>Solution</h4>
-        <p>A centralized web application for patient information and administrative workflows,
-           built with Python and Flask on a PostgreSQL database, with HTML and CSS for
-           the interface.</p>
-        <h4>Technologies</h4>
-        <ul>
-          <li>Python</li>
-          <li>Flask</li>
-          <li>PostgreSQL</li>
-          <li>HTML</li>
-          <li>CSS</li>
-        </ul>
-      `,
-    },
     madaraka: {
       category: "Graphic Design · Print Design",
       title: "Madaraka Day Intake Poster",
