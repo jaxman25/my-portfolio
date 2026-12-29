@@ -22,3 +22,13 @@ Desktop.ini
 # Logs
 *.log
 npm-debug.log*
+
+# Screenshots
+screenshots/
+
+# Tooling and build artifacts
+.agents/
+.claude/
+brag-video*/
+capture-index/
+skills-lock.json
