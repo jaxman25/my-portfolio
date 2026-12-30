@@ -315,6 +315,9 @@ document.addEventListener("DOMContentLoaded", () => {
         <h4>Challenges &amp; Solutions</h4>
         <p>Concurrency during peak hours was handled with transactional database updates,
            ensuring inventory counts never drift out of sync.</p>
+        <h4>Links</h4>
+        <p><a href="https://github.com/jaxman25/restaurant-pos" target="_blank" rel="noopener">View on GitHub</a></p>
+        <p>Live demo: coming soon</p>
       `,
     },
     localkit: {
