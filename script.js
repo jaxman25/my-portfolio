@@ -344,6 +344,35 @@ document.addEventListener("DOMContentLoaded", () => {
         </ul>
         <h4>Links</h4>
         <p><a href="https://github.com/jaxman25/LocalKit.git" target="_blank" rel="noopener">View on GitHub</a></p>
+        <p>Live demo: coming soon</p>
+      `,
+    },
+    portfolio: {
+      category: "Web Development · Portfolio",
+      title: "My Portfolio Website",
+      image: "assets/My portifolio showcase.png",
+      alt: "My portfolio website desktop and mobile showcase",
+      body: `
+        <h4>Overview</h4>
+        <p>A personal portfolio website showcasing my projects, designs, and contact
+           information, with light and dark themes and responsive layouts.</p>
+        <h4>Problem</h4>
+        <p>Needed a central place to present my work, skills, and contact details to
+           potential clients and employers.</p>
+        <h4>Solution</h4>
+        <p>A responsive portfolio site with project case studies, a design gallery,
+           contact form, and theme toggle, built with HTML, CSS, and JavaScript.</p>
+        <h4>Key Features</h4>
+        <ul>
+          <li>Project cards with case study modals</li>
+          <li>Design gallery with lightbox</li>
+          <li>Light and dark themes</li>
+          <li>Responsive desktop and mobile layouts</li>
+          <li>Contact form via Formspree</li>
+        </ul>
+        <h4>Links</h4>
+        <p><a href="https://github.com/jaxman25/my-portfolio.git" target="_blank" rel="noopener">View on GitHub</a></p>
+        <p><a href="https://johnbundiportfolio.netlify.app/" target="_blank" rel="noopener">Live Demo</a></p>
       `,
     },
     madaraka: {
