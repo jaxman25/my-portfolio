@@ -1804,10 +1804,10 @@ main:focus {
   grid-template-columns: repeat(3, 1fr);
 }
 
-/* All-designs page: three designs per row on desktop. */
+/* All-designs page: four designs per row on desktop. */
 .design-gallery {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(4, 1fr);
   gap: 24px;
 }
 .design-item {
