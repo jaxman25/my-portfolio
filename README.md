@@ -37,8 +37,8 @@ my-portfolio/
 +-- styles.css          # All styles (dark/light themes, responsive)
 +-- script.js           # All interactivity and animations
 +-- assets/
-|   +-- profile.png         # Hero & about section profile photo
-|   +-- Restaurant POS.png  # Restaurant POS project screenshot
+|   +-- me.jpg              # Hero & about section profile photo
+|   +-- Restaurant POS Desktop and mobile showcase.png  # Restaurant POS project screenshot
 |   +-- HAPPY MADARAKA DAY.png  # Madaraka Day poster design
 |   +-- School-poster-PNG.png   # Open Day poster design
 |   `-- cv-placeholder.pdf  # Downloadable CV
