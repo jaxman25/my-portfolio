@@ -587,14 +587,8 @@ document.addEventListener("DOMContentLoaded", () => {
 
   if (pageBack) {
     pageBack.addEventListener("click", () => {
-      const cameFromSite =
-        document.referrer && document.referrer.startsWith(window.location.origin);
-
-      if (cameFromSite && window.history.length > 1) {
-        window.history.back();
-      } else {
-        window.location.href = "index.html";
-      }
+      const isDesigns = document.body.dataset.page === "designs";
+      window.location.href = isDesigns ? "index.html#design" : "index.html#projects";
     });
   }
 });
