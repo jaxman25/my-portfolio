@@ -287,7 +287,7 @@ document.addEventListener("DOMContentLoaded", () => {
     pos: {
       category: "Web Development · Database Design",
       title: "Restaurant Point of Sale System",
-      image: "assets/Restaurant POS.png",
+      image: "assets/Restaurant POS Desktop and mobile showcase.png",
       alt: "Restaurant Point of Sale System dashboard screenshot",
       body: `
         <h4>Overview</h4>
@@ -315,6 +315,35 @@ document.addEventListener("DOMContentLoaded", () => {
         <h4>Challenges &amp; Solutions</h4>
         <p>Concurrency during peak hours was handled with transactional database updates,
            ensuring inventory counts never drift out of sync.</p>
+      `,
+    },
+    localkit: {
+      category: "Web Development · Desktop App",
+      title: "LocalKit",
+      image: "assets/LocalKit Desktop and mobile showcase.png",
+      alt: "LocalKit desktop and mobile showcase",
+      body: `
+        <h4>Overview</h4>
+        <p>LocalKit is a private, local-first file tools application for converting and
+           processing audio and other files directly on the user's machine, with no uploads.</p>
+        <h4>Problem</h4>
+        <p>Many file conversion tools require uploading private files to remote servers,
+           raising privacy concerns and depending on network speed.</p>
+        <h4>Solution</h4>
+        <p>A local-first tool that processes files on the device, with a queue for batch
+           jobs and a clean, responsive interface for desktop and mobile.</p>
+        <h4>My Role</h4>
+        <p>Designed and built the interface and the client-side processing workflow,
+           including the job queue and responsive layouts.</p>
+        <h4>Key Features</h4>
+        <ul>
+          <li>Local file processing with no uploads</li>
+          <li>Job queue with cancel and clear actions</li>
+          <li>Responsive desktop and mobile layouts</li>
+          <li>Free to use with no tiers or upsells</li>
+        </ul>
+        <h4>Links</h4>
+        <p><a href="https://github.com/jaxman25/LocalKit.git" target="_blank" rel="noopener">View on GitHub</a></p>
       `,
     },
     madaraka: {
