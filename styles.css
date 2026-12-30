@@ -1799,14 +1799,12 @@ main:focus {
   margin-top: 48px;
 }
 
-/* All-projects page: two wider cards per row (the 1-column rules in the
-   responsive section still apply below 641px). */
+/* All-projects page: three cards per row on desktop. */
 .projects-grid--wide {
-  grid-template-columns: repeat(2, 1fr);
+  grid-template-columns: repeat(3, 1fr);
 }
 
-/* All-designs page: three posters per row, the tall infographic centred
-   across the full width underneath. */
+/* All-designs page: three designs per row on desktop. */
 .design-gallery {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
@@ -1870,7 +1868,7 @@ main:focus {
 }
 .design-pair {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: 1fr;
   gap: 20px;
   padding: var(--card-pad);
   background: var(--bg-primary);
@@ -2164,6 +2162,9 @@ main:focus {
   .footer-nav {
     justify-self: center;
     align-items: center;
+  }
+  .footer-nav {
+    justify-content: center;
   }
 
   .scroll-down {
